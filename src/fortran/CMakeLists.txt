@@ -43,8 +43,16 @@ if( HAVE_FORTRAN )
                           LINKER_LANGUAGE Fortran )
     endforeach()
 
-# Legacy Fortran bindings:
-    install( FILES ${CMAKE_Fortran_MODULE_DIRECTORY}/${CMAKE_CFG_INTDIR}/odc_c_binding.mod
-             DESTINATION module/odc
-             COMPONENT modules )
+    # Install the legacy Fortran bindings.
+    # Depending on the used compiler (flags), the module may have lower or
+    # upper case names. We have to cover both here.
+    if( EXISTS "${CMAKE_Fortran_MODULE_DIRECTORY}/${CMAKE_CFG_INTDIR}/odc_c_binding.mod" )
+        set(C_BINDING_MOD "${CMAKE_Fortran_MODULE_DIRECTORY}/${CMAKE_CFG_INTDIR}/odc_c_binding.mod")
+    else()
+        set(C_BINDING_MOD "${CMAKE_Fortran_MODULE_DIRECTORY}/${CMAKE_CFG_INTDIR}/ODC_C_BINDING.mod")
+    endif()
+
+    install( FILES ${C_BINDING_MOD}
+	     DESTINATION module/odc
+	     COMPONENT modules )
 endif()
